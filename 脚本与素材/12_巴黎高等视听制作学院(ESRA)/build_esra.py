@@ -42,11 +42,12 @@ wm = word.resize((cw*3, ch*3), Image.LANCZOS).filter(
 canvas.paste(wm, (8, (120-ch)//2), wm)
 print('左侧字标', cw, 'x', ch, '右缘', 8+cw)
 
-text = '巴黎高等视听制作学院'   # 11字
-x0, x1 = 360, 1140
+text = '巴黎高等视听制作学院'   # 10字
+# 对齐参照样例视觉密度: 字高约92px, 字心均分, 两侧留白均衡
+x0, x1 = 205, 1100
 n = len(text)
 step = (x1 - x0) / (n - 1)
-size = 60
+size = 92
 font = ImageFont.truetype(FONT, size)
 d = ImageDraw.Draw(canvas)
 for i, ch_ in enumerate(text):
